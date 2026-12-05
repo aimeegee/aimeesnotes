@@ -1,0 +1,9 @@
+{{ define "main" }}
+<h1>#{{ .Title }}</h1>
+{{- with index hugo.Data.tags .Data.Term }}<p class="lead">{{ . }}</p>{{ end }}
+<ul class="note-list">
+  {{- range .Pages.ByLastmod.Reverse }}
+    {{ partial "note-row.html" . }}
+  {{- end }}
+</ul>
+{{ end }}

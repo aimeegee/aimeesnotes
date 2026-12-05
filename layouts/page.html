@@ -1,0 +1,32 @@
+{{ define "main" }}
+<article class="note">
+  <h1>{{ .Title }}</h1>
+  <p class="note-meta">
+    <a class="cat" href="{{ .FirstSection.RelPermalink }}">{{ .Section }}</a>
+    {{- if ne .CurrentSection .FirstSection }} / <a class="cat" href="{{ .CurrentSection.RelPermalink }}">{{ .CurrentSection.Title }}</a>{{ end }}
+    · updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2006-01-02" }}</time>
+    {{- range .GetTerms "tags" }} <a class="tag" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}
+  </p>
+
+  {{- $status := .Params.status | default "active" }}
+  {{- if eq $status "outdated" }}
+  <div class="banner banner-outdated">⚠ <strong>Outdated</strong> — some of this note is known to be stale.</div>
+  {{- else if eq $status "superseded" }}
+  <div class="banner banner-superseded">
+    ⚠ <strong>Superseded</strong>
+    {{- with site.GetPage .Params.superseded_by }} by <a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+  </div>
+  {{- end }}
+
+  {{- if ge (len (findRE `<li>` .TableOfContents)) 3 }}
+  <details class="toc">
+    <summary>Contents</summary>
+    {{ .TableOfContents }}
+  </details>
+  {{- end }}
+
+  <div class="markdown">
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}

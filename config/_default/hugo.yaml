@@ -1,0 +1,34 @@
+baseURL: "https://aimeegee.github.io/aimeesnotes/"
+locale: "en-us"
+title: "Aimee's Notes"
+timeZone: "Australia/Melbourne"
+# Notes dated "today" must never be skipped (and so escape validation) as future posts.
+buildFuture: true
+
+# The folder is the category; tags come from data/tags.yaml.
+taxonomies:
+  tag: tags
+
+# `updated` in front matter drives "last updated" and sorting.
+frontmatter:
+  lastmod: [updated, lastmod, date]
+
+# index.json feeds the in-page search (layouts/home.json).
+outputs:
+  home: [html, json, rss]
+  section: [html, rss]
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: false
+  tableOfContents:
+    startLevel: 2
+    endLevel: 3
+  highlight:
+    noClasses: false
+
+enableRobotsTXT: true
+
+# Keep tag names as written (no "#Real-Estate").
+capitalizeListTitles: false

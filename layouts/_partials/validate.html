@@ -1,0 +1,72 @@
+{{- /*
+  Content validation. Runs once per build (called from home.html).
+  Every problem calls errorf, which fails `hugo` (locally and in CI).
+  Rules: AGENTS.md and doc/content-structure.md.
+*/ -}}
+{{- $categories := slice }}
+{{- range hugo.Data.categories }}{{ $categories = $categories | append .name }}{{ end }}
+{{- $statuses := slice "active" "outdated" "superseded" }}
+{{- $sources := slice "chatgpt-chat" "claude-chat" "muse-chat" "web" "book" "course" "own" }}
+{{- $kebab := `^[a-z0-9]+(-[a-z0-9]+)*$` }}
+
+{{- /* Tag vocabulary itself */}}
+{{- range $t, $_ := hugo.Data.tags }}
+  {{- if not (findRE $kebab $t) }}{{ errorf "data/tags.yaml: tag %q is not lowercase kebab-case" $t }}{{ end }}
+{{- end }}
+
+{{- /* Top-level folders must be registered categories */}}
+{{- range site.Sections }}
+  {{- if not (in $categories .Section) }}
+    {{- errorf "content/%s/: folder is not a category in data/categories.yaml" .Section }}
+  {{- end }}
+{{- end }}
+{{- range $categories }}
+  {{- if not (site.GetPage (printf "/%s" .)) }}{{ errorf "data/categories.yaml: category %q has no content/%s/_index.md" . . }}{{ end }}
+{{- end }}
+
+{{- range site.RegularPages }}
+  {{- $p := .File.Path }}
+  {{- $fm := .Params }}
+
+  {{- /* Location */}}
+  {{- if not .Section }}{{ errorf "%s: notes must live in a category folder, not content/ root" $p }}{{ end }}
+  {{- $dir := path.Clean .File.Dir }}
+  {{- if eq .BundleType "leaf" }}{{ $dir = path.Dir $dir }}{{ end }}
+  {{- if ne $dir (path.Clean .CurrentSection.File.Dir) }}
+    {{- errorf "%s: sub-folder %q needs an _index.md (sub-folders are only for series)" $p $dir }}
+  {{- end }}
+  {{- if and (ne .CurrentSection .FirstSection) (ne .CurrentSection.Parent .FirstSection) }}
+    {{- errorf "%s: only one sub-folder level is allowed" $p }}
+  {{- end }}
+
+  {{- /* Required fields */}}
+  {{- range slice "title" "date" "updated" "summary" "status" }}
+    {{- if not (index $fm .) }}{{ errorf "%s: missing required front matter %q" $p . }}{{ end }}
+  {{- end }}
+
+  {{- /* Tags */}}
+  {{- $tags := $fm.tags | default slice }}
+  {{- if or (lt (len $tags) 1) (gt (len $tags) 5) }}{{ errorf "%s: needs 1–5 tags, has %d" $p (len $tags) }}{{ end }}
+  {{- range $tags }}
+    {{- if not (isset hugo.Data.tags .) }}{{ errorf "%s: tag %q is not in data/tags.yaml (add it there in the same change)" $p . }}{{ end }}
+  {{- end }}
+
+  {{- /* Status */}}
+  {{- with $fm.status }}
+    {{- if not (in $statuses .) }}{{ errorf "%s: status %q must be one of active | outdated | superseded" $p . }}{{ end }}
+  {{- end }}
+  {{- if eq $fm.status "superseded" }}
+    {{- with $fm.superseded_by }}
+      {{- if not (site.GetPage .) }}{{ errorf "%s: superseded_by %q does not point to an existing note" $p . }}{{ end }}
+    {{- else }}
+      {{- errorf "%s: status superseded needs superseded_by" $p }}
+    {{- end }}
+  {{- end }}
+
+  {{- /* Sources */}}
+  {{- $src := $fm.sources | default slice }}
+  {{- if not $src }}{{ errorf "%s: missing required front matter \"sources\"" $p }}{{ end }}
+  {{- range $src }}
+    {{- if not (in $sources .) }}{{ errorf "%s: source %q must be one of %s" $p . (delimit $sources ", ") }}{{ end }}
+  {{- end }}
+{{- end }}

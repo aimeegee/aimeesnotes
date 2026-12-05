@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{- partial "validate.html" . }}
+<h2 class="list-heading">Recently updated</h2>
+<ul class="note-list">
+  {{- range first 20 site.RegularPages.ByLastmod.Reverse }}
+    {{ partial "note-row.html" . }}
+  {{- else }}
+    <li class="empty">No notes yet.</li>
+  {{- end }}
+</ul>
+
+<h2 class="list-heading">Categories</h2>
+<ul class="category-list">
+  {{- range hugo.Data.categories }}
+    {{- with site.GetPage (printf "/%s" .name) }}
+    <li>
+      <a href="{{ .RelPermalink }}">{{ .Section }}</a>
+      <span class="count">{{ len .RegularPagesRecursive }}</span>
+    </li>
+    {{- end }}
+  {{- end }}
+</ul>
+{{ end }}

@@ -1,0 +1,11 @@
+# Category registry. The single list of top-level folders under content/.
+# Feeds the nav, the home page and build validation.
+# Longer guidance per category: doc/content-structure.md (keep both in sync).
+- name: tech
+  description: "Programming, tools, system design, dev setup"
+- name: study
+  description: "Structured courses and certifications, as series sub-folders"
+- name: life
+  description: "Property, finance, health, travel, personal admin"
+- name: events
+  description: "Conferences, talks, meetups"

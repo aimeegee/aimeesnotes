@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default "en" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  {{- with or .Params.summary .Description }}
+  <meta name="description" content="{{ . }}">
+  {{- end }}
+  {{- with resources.Get "css/main.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{- end }}
+  {{- with .OutputFormats.Get "rss" }}
+  <link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">
+  {{- end }}
+</head>
+<body>
+  {{ partial "header.html" . }}
+  <section id="search-results" class="container" hidden aria-live="polite"></section>
+  <main id="main" class="container">
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer class="container footer">
+    <a href="{{ "/" | relURL }}">{{ site.Title }}</a> ·
+    <a href="https://github.com/aimeegee/aimeesnotes">source</a>
+  </footer>
+  {{- with resources.Get "js/search.js" | minify | fingerprint }}
+  <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" data-index="{{ "index.json" | relURL }}" defer></script>
+  {{- end }}
+</body>
+</html>

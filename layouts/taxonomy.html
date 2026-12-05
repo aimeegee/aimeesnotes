@@ -1,0 +1,12 @@
+{{ define "main" }}
+<h1>Tags</h1>
+<ul class="tag-list">
+  {{- range .Data.Terms.Alphabetical }}
+  <li>
+    <a class="tag" href="{{ .Page.RelPermalink }}">#{{ .Page.LinkTitle }}</a>
+    <span class="count">{{ .Count }}</span>
+    {{- with index hugo.Data.tags .Name }} <span class="muted">{{ . }}</span>{{ end }}
+  </li>
+  {{- end }}
+</ul>
+{{ end }}

@@ -1,0 +1,243 @@
+/* Aimee's Notes — GitHub-like, no web fonts, light/dark via prefers-color-scheme. */
+:root {
+  --fg: #1f2328; --muted: #59636e; --bg: #ffffff; --bg-subtle: #f6f8fa;
+  --border: #d1d9e0; --link: #0969da; --code-bg: #f6f8fa;
+  --warn-bg: #fff8c5; --warn-border: #d4a72c; --danger-bg: #ffebe9; --danger-border: #ff818266;
+  --tag-bg: #ddf4ff; --tag-fg: #0969da;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #f0f6fc; --muted: #9198a1; --bg: #0d1117; --bg-subtle: #151b23;
+    --border: #3d444d; --link: #4493f8; --code-bg: #151b23;
+    --warn-bg: #bb800926; --warn-border: #bb800966; --danger-bg: #f851491a; --danger-border: #f8514966;
+    --tag-bg: #388bfd1a; --tag-fg: #4493f8;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; color: var(--fg); background: var(--bg);
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial,
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.container { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+[hidden] { display: none !important; }
+
+/* Header */
+.site-header { background: var(--bg-subtle); border-bottom: 1px solid var(--border); padding: 12px 0 8px; margin-bottom: 24px; }
+.header-row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.site-title { font-weight: 600; font-size: 18px; color: var(--fg); }
+.search {
+  flex: 1; min-width: 200px; font: inherit; font-size: 14px; color: var(--fg);
+  background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 5px 12px;
+}
+.search:focus { outline: 2px solid var(--link); outline-offset: -1px; }
+.nav { margin-top: 6px; font-size: 14px; color: var(--muted); }
+.nav a { color: var(--muted); }
+.nav a.active { color: var(--fg); font-weight: 600; }
+
+/* Lists */
+h1 { font-size: 28px; margin: 0 0 8px; }
+.lead { color: var(--muted); margin-top: 0; }
+.list-heading { font-size: 16px; border-bottom: 1px solid var(--border); padding-bottom: 6px; margin: 28px 0 4px; }
+.note-list, .category-list, .tag-list { list-style: none; padding: 0; margin: 0; }
+.note-row { padding: 8px 0; border-bottom: 1px solid var(--border); }
+.note-row time { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; margin-right: 8px; }
+.note-title { font-weight: 600; }
+.note-meta { font-size: 13px; color: var(--muted); margin-left: 6px; }
+.note-meta a.cat, .note-meta .cat { color: var(--muted); }
+.tag { font-size: 12px; background: var(--tag-bg); color: var(--tag-fg); border-radius: 2em; padding: 1px 8px; white-space: nowrap; }
+.summary { font-size: 14px; margin-top: 2px; }
+.muted { color: var(--muted); }
+.empty { color: var(--muted); padding: 8px 0; }
+.category-list li, .tag-list li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+.count { font-size: 12px; color: var(--muted); background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 2em; padding: 0 7px; margin-left: 4px; }
+.badge { font-size: 12px; border-radius: 2em; padding: 0 7px; border: 1px solid var(--warn-border); background: var(--warn-bg); }
+.badge-superseded { border-color: var(--danger-border); background: var(--danger-bg); }
+
+/* Note page */
+.note > .note-meta { margin: 0 0 16px; }
+.banner { border: 1px solid var(--warn-border); background: var(--warn-bg); border-radius: 6px; padding: 10px 14px; margin: 0 0 16px; }
+.banner-superseded { border-color: var(--danger-border); background: var(--danger-bg); }
+.toc { border: 1px solid var(--border); border-radius: 6px; padding: 8px 14px; margin: 0 0 16px; font-size: 14px; }
+.toc summary { cursor: pointer; font-weight: 600; }
+.toc ul { padding-left: 18px; margin: 4px 0; }
+
+/* Markdown */
+.markdown { word-wrap: break-word; }
+.markdown h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: .3em; margin: 24px 0 16px; }
+.markdown h3 { font-size: 1.25em; margin: 24px 0 16px; }
+.markdown h4 { font-size: 1em; margin: 24px 0 16px; }
+.markdown p, .markdown ul, .markdown ol, .markdown blockquote, .markdown table, .markdown pre { margin: 0 0 16px; }
+.markdown ul, .markdown ol { padding-left: 2em; }
+.markdown li + li { margin-top: .25em; }
+.markdown blockquote { padding: 0 1em; color: var(--muted); border-left: .25em solid var(--border); }
+.markdown code { font: 85%/1.45 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; background: var(--code-bg); border-radius: 6px; padding: .2em .4em; }
+.markdown pre { background: var(--code-bg) !important; border-radius: 6px; padding: 16px; overflow: auto; }
+.markdown pre code { background: none; padding: 0; font-size: 85%; }
+.markdown table { border-collapse: collapse; display: block; overflow: auto; }
+.markdown th, .markdown td { border: 1px solid var(--border); padding: 6px 13px; }
+.markdown tr:nth-child(2n) { background: var(--bg-subtle); }
+.markdown img { max-width: 100%; }
+.markdown hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+
+.footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); margin-top: 40px; padding-top: 16px; padding-bottom: 32px; }
+.footer a { color: var(--muted); }
+
+/* Syntax highlighting (hugo gen chromastyles --style=github / github-dark) */
+.bg { background-color:#f7f7f7; }
+.chroma { background-color:#f7f7f7;-webkit-text-size-adjust:none; }
+.chroma .err { color:#f6f8fa;background-color:#82071e }
+.chroma .lnlinks { outline:none;text-decoration:none;color:inherit }
+.chroma .lntd { vertical-align:top;padding:0;margin:0;border:0; }
+.chroma .lntable { border-spacing:0;padding:0;margin:0;border:0; }
+.chroma .hl { background-color:#dedede }
+.chroma .lnt { white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f }
+.chroma .ln { white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f }
+.chroma .line { display:flex; }
+.chroma .k { color:#cf222e }
+.chroma .kc { color:#cf222e }
+.chroma .kd { color:#cf222e }
+.chroma .kn { color:#cf222e }
+.chroma .kp { color:#cf222e }
+.chroma .kr { color:#cf222e }
+.chroma .kt { color:#cf222e }
+.chroma .na { color:#1f2328 }
+.chroma .nc { color:#1f2328 }
+.chroma .no { color:#0550ae }
+.chroma .nd { color:#0550ae }
+.chroma .ni { color:#6639ba }
+.chroma .nl { color:#900;font-weight:bold }
+.chroma .nn { color:#24292e }
+.chroma .nx { color:#1f2328 }
+.chroma .nt { color:#0550ae }
+.chroma .nb { color:#6639ba }
+.chroma .bp { color:#6a737d }
+.chroma .nv { color:#953800 }
+.chroma .vc { color:#953800 }
+.chroma .vg { color:#953800 }
+.chroma .vi { color:#953800 }
+.chroma .vm { color:#953800 }
+.chroma .nf { color:#6639ba }
+.chroma .fm { color:#6639ba }
+.chroma .s { color:#0a3069 }
+.chroma .sa { color:#0a3069 }
+.chroma .sb { color:#0a3069 }
+.chroma .sc { color:#0a3069 }
+.chroma .dl { color:#0a3069 }
+.chroma .sd { color:#0a3069 }
+.chroma .s2 { color:#0a3069 }
+.chroma .se { color:#0a3069 }
+.chroma .sh { color:#0a3069 }
+.chroma .si { color:#0a3069 }
+.chroma .sx { color:#0a3069 }
+.chroma .sr { color:#0a3069 }
+.chroma .s1 { color:#0a3069 }
+.chroma .ss { color:#032f62 }
+.chroma .m { color:#0550ae }
+.chroma .mb { color:#0550ae }
+.chroma .mf { color:#0550ae }
+.chroma .mh { color:#0550ae }
+.chroma .mi { color:#0550ae }
+.chroma .il { color:#0550ae }
+.chroma .mo { color:#0550ae }
+.chroma .o { color:#0550ae }
+.chroma .ow { color:#0550ae }
+.chroma .or { color:#0550ae }
+.chroma .p { color:#1f2328 }
+.chroma .c { color:#57606a }
+.chroma .ch { color:#57606a }
+.chroma .cm { color:#57606a }
+.chroma .c1 { color:#57606a }
+.chroma .cs { color:#57606a }
+.chroma .cp { color:#57606a }
+.chroma .cpf { color:#57606a }
+.chroma .gd { color:#82071e;background-color:#ffebe9 }
+.chroma .ge { color:#1f2328 }
+.chroma .gi { color:#116329;background-color:#dafbe1 }
+.chroma .go { color:#1f2328 }
+.chroma .gl { text-decoration:underline }
+.chroma .w { color:#fff }
+@media (prefers-color-scheme: dark) {
+.bg { color:#e6edf3;background-color:#0d1117; }
+.chroma { color:#e6edf3;background-color:#0d1117;-webkit-text-size-adjust:none; }
+.chroma .err { color:#f85149 }
+.chroma .lnlinks { outline:none;text-decoration:none;color:inherit }
+.chroma .lntd { vertical-align:top;padding:0;margin:0;border:0; }
+.chroma .lntable { border-spacing:0;padding:0;margin:0;border:0; }
+.chroma .hl { background-color:#6e7681 }
+.chroma .lnt { white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#737679 }
+.chroma .ln { white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#6e7681 }
+.chroma .line { display:flex; }
+.chroma .k { color:#ff7b72 }
+.chroma .kc { color:#79c0ff }
+.chroma .kd { color:#ff7b72 }
+.chroma .kn { color:#ff7b72 }
+.chroma .kp { color:#79c0ff }
+.chroma .kr { color:#ff7b72 }
+.chroma .kt { color:#ff7b72 }
+.chroma .nc { color:#f0883e;font-weight:bold }
+.chroma .no { color:#79c0ff;font-weight:bold }
+.chroma .nd { color:#d2a8ff;font-weight:bold }
+.chroma .ni { color:#ffa657 }
+.chroma .ne { color:#f0883e;font-weight:bold }
+.chroma .nl { color:#79c0ff;font-weight:bold }
+.chroma .nn { color:#ff7b72 }
+.chroma .nx { color:#e6edf3 }
+.chroma .py { color:#79c0ff }
+.chroma .nt { color:#7ee787 }
+.chroma .nv { color:#79c0ff }
+.chroma .vc { color:#79c0ff }
+.chroma .vg { color:#79c0ff }
+.chroma .vi { color:#79c0ff }
+.chroma .vm { color:#79c0ff }
+.chroma .nf { color:#d2a8ff;font-weight:bold }
+.chroma .fm { color:#d2a8ff;font-weight:bold }
+.chroma .l { color:#a5d6ff }
+.chroma .ld { color:#79c0ff }
+.chroma .s { color:#a5d6ff }
+.chroma .sa { color:#79c0ff }
+.chroma .sb { color:#a5d6ff }
+.chroma .sc { color:#a5d6ff }
+.chroma .dl { color:#79c0ff }
+.chroma .sd { color:#a5d6ff }
+.chroma .s2 { color:#a5d6ff }
+.chroma .se { color:#79c0ff }
+.chroma .sh { color:#79c0ff }
+.chroma .si { color:#a5d6ff }
+.chroma .sx { color:#a5d6ff }
+.chroma .sr { color:#79c0ff }
+.chroma .s1 { color:#a5d6ff }
+.chroma .ss { color:#a5d6ff }
+.chroma .m { color:#a5d6ff }
+.chroma .mb { color:#a5d6ff }
+.chroma .mf { color:#a5d6ff }
+.chroma .mh { color:#a5d6ff }
+.chroma .mi { color:#a5d6ff }
+.chroma .il { color:#a5d6ff }
+.chroma .mo { color:#a5d6ff }
+.chroma .o { color:#ff7b72;font-weight:bold }
+.chroma .ow { color:#ff7b72;font-weight:bold }
+.chroma .or { color:#ff7b72;font-weight:bold }
+.chroma .c { color:#8b949e;font-style:italic }
+.chroma .ch { color:#8b949e;font-style:italic }
+.chroma .cm { color:#8b949e;font-style:italic }
+.chroma .c1 { color:#8b949e;font-style:italic }
+.chroma .cs { color:#8b949e;font-weight:bold;font-style:italic }
+.chroma .cp { color:#8b949e;font-weight:bold;font-style:italic }
+.chroma .cpf { color:#8b949e;font-weight:bold;font-style:italic }
+.chroma .gd { color:#ffa198;background-color:#490202 }
+.chroma .ge { font-style:italic }
+.chroma .gr { color:#ffa198 }
+.chroma .gh { color:#79c0ff;font-weight:bold }
+.chroma .gi { color:#56d364;background-color:#0f5323 }
+.chroma .go { color:#8b949e }
+.chroma .gp { color:#8b949e }
+.chroma .gs { font-weight:bold }
+.chroma .gu { color:#79c0ff }
+.chroma .gt { color:#ff7b72 }
+.chroma .gl { text-decoration:underline }
+.chroma .w { color:#6e7681 }
+}

@@ -1,0 +1,18 @@
+<header class="site-header">
+  <div class="container">
+    <div class="header-row">
+      <a class="site-title" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+      <input id="search" class="search" type="search" placeholder="Search notes…" autocomplete="off" aria-label="Search notes">
+    </div>
+    <nav class="nav">
+      {{- $current := . }}
+      {{- range $i, $c := hugo.Data.categories }}
+        {{- with site.GetPage (printf "/%s" $c.name) }}
+          {{- if $i }} · {{ end -}}
+          <a href="{{ .RelPermalink }}"{{ if or ($current.IsDescendant .) (eq $current .) }} class="active"{{ end }}>{{ $c.name }}</a>
+        {{- end }}
+      {{- end }} ·
+      <a href="{{ "/tags/" | relURL }}"{{ if eq $current.Data.Plural "tags" }} class="active"{{ end }}>tags</a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,33 @@
+{{ define "main" }}
+{{- $isCategory := eq .Parent.Kind "home" }}
+{{- $name := .Section }}
+<h1>{{ .Title }}</h1>
+{{- if $isCategory }}
+  {{- range where hugo.Data.categories "name" $name }}<p class="lead">{{ .description }}</p>{{ end }}
+{{- else }}
+  {{- with .Params.summary | default .Description }}<p class="lead">{{ . }}</p>{{ end }}
+{{- end }}
+{{- with .Content }}<div class="markdown">{{ . }}</div>{{ end }}
+
+{{- with .Sections }}
+<h2 class="list-heading">Series</h2>
+<ul class="category-list">
+  {{- range . }}
+  <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="count">{{ len .RegularPages }}</span></li>
+  {{- end }}
+</ul>
+{{- end }}
+
+{{- /* Categories: newest first. Series: in their own order (weight, then date). */}}
+{{- $pages := cond $isCategory .RegularPages.ByLastmod.Reverse .RegularPages }}
+{{- if or $pages (not .Sections) }}
+<h2 class="list-heading">Notes</h2>
+<ul class="note-list">
+  {{- range $pages }}
+    {{ partial "note-row.html" . }}
+  {{- else }}
+    <li class="empty">No notes yet.</li>
+  {{- end }}
+</ul>
+{{- end }}
+{{ end }}

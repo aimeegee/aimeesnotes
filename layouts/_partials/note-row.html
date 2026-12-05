@@ -1,0 +1,10 @@
+{{- /* One note in a list. Context: a regular page. */ -}}
+<li class="note-row">
+  <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2006-01-02" }}</time>
+  <a class="note-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+  {{- with .Params.status }}{{ if ne . "active" }} <span class="badge badge-{{ . }}">{{ . }}</span>{{ end }}{{ end }}
+  <span class="note-meta">
+    <a class="cat" href="{{ .CurrentSection.FirstSection.RelPermalink }}">{{ .Section }}</a>
+    {{- range .GetTerms "tags" }} <a class="tag" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}
+  </span>
+</li>

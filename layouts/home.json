@@ -1,0 +1,15 @@
+{{- /* Search index: fetched by assets/js/search.js on first focus. */ -}}
+{{- $notes := slice -}}
+{{- range site.RegularPages -}}
+  {{- $notes = $notes | append (dict
+      "title" .Title
+      "url" .RelPermalink
+      "summary" (.Params.summary | default "")
+      "tags" (.Params.tags | default slice)
+      "category" .Section
+      "updated" (.Lastmod.Format "2006-01-02")
+      "status" (.Params.status | default "active")
+      "content" (.Plain | replaceRE `\s+` " ")
+  ) -}}
+{{- end -}}
+{{- $notes | jsonify -}}

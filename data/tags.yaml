@@ -1,0 +1,10 @@
+# Tag vocabulary. Notes may only use tags listed here.
+# To add a tag, add it here in the same change. Lowercase kebab-case.
+# Format — tag: one-line meaning
+ai: "AI, machine learning, LLMs"
+interview: "Material useful for technical interviews"
+macos: "macOS usage and configuration"
+real-estate: "Buying, renovating and evaluating property"
+security: "Cyber security, threats, defence"
+setup: "Setting up machines, tools and environments"
+system-design: "Software design, architecture and patterns"
