@@ -10,5 +10,7 @@ Check **Needs Aimee** items.
   `posts/conference-20230822-FutureOfSecurity` → `events/future-of-security-2023` (old URLs kept as aliases).
 - Removed the empty `study/aws-arch-pro` stub and all work-related posts.
 
+- Verified the agent pipeline: PR check → auto-merge → deploy.
+
 **Needs Aimee**
 - None.
