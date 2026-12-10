@@ -4,7 +4,7 @@ date: 2026-12-10
 updated: 2026-12-10
 summary: "Notes from Andrew Ng’s Agent Harness Engineering course, summarised from the five video lesson transcripts: the harness loop, why it matters, guardrails, memory, and the practice build."
 tags: [ai, system-design]
-status: done
+status: active
 superseded_by: ""
 sources: [course, muse-chat]
 aliases: []
