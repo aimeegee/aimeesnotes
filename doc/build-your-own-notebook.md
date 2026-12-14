@@ -5,8 +5,9 @@ and then to keep adding notes to it. Read this whole file before acting.
 
 **What you will build:** a GitHub repo of Markdown notes, published as a small static website with search. The owner
 only says *what* they want noted; you decide whether to update an existing note or create a new one, file it in the
-right folder, and send every change as a pull request (PR) for the owner to review. A build check rejects malformed
-notes, so the repo stays tidy without the owner babysitting it.
+right folder, and send every change as a pull request (PR). Agents never push to `main`. Each PR merges by itself
+once the build check passes, with no human approval needed. The check rejects malformed notes, so the repo stays
+tidy without the owner babysitting it.
 
 **Reference implementation:** <https://github.com/aimeegee/aimeesnotes>, commit
 `1442c9f01fbd47e0959b25cdb345ced6842597df`. When this guide says "copy from the reference", copy that file from that
@@ -22,7 +23,7 @@ Before creating anything, ask these in one short message (offer the defaults so 
 |---|---|
 | Repo name, and public or private? | `<owner>/notes`, public. **Public means every note is readable by anyone.** Free GitHub Pages needs a public repo on a personal free plan. |
 | Website, or just Markdown in GitHub? | Website (Hugo + GitHub Pages). Without it, skip §4 and the CI build. |
-| Review mode | **Review:** every change is a PR the owner merges. Alternative: **auto-merge** PRs from `agent/**` branches once the check passes. |
+| Merge mode | **Auto-merge:** every change is a PR from an `agent/**` branch that merges by itself once the check passes, no approval needed. Alternative: **review**, where the owner merges each PR. Either way, agents never push to `main`. |
 | Starting categories | `tech`, `study`, `life`, `events` (+ `inbox`). Fewer is better; they can grow later. |
 | Note languages | Whatever the owner writes in; mixed is fine. |
 | Which agents will write here | Used to fill the `sources` list (e.g. `claude-chat`, `chatgpt-chat`). |
@@ -77,7 +78,8 @@ Agents add and tidy notes here through GitHub. <The repo and site are public: an
 2. Scope. Only touch `content/`, `data/tags.yaml`, and (in a tidy-up) `data/categories.yaml`,
    `doc/content-structure.md`, `doc/tidy-log.md`. Never touch layouts, config, CI or this file unless <Owner> asks.
 3. Branch + PR. Work on a branch `agent/<agent>/<topic>` and open a PR into `main`. Never push to `main`.
-   <Review mode: <Owner> reviews and merges every PR. | Auto-merge: PRs from agent/** merge once the check passes.>
+   PRs from `agent/**` branches merge automatically once the build check passes; no approval is needed.
+   <Review mode instead: <Owner> reviews and merges every PR.>
 4. Search before creating. Update an existing note instead of adding a duplicate.
 5. No structure changes while adding notes. Categories change only in a tidy-up.
 
@@ -182,10 +184,13 @@ Hugo with its own small templates: no theme, no npm, no new dependencies.
 2. **Edit** `config/_default/hugo.yaml`: `baseURL` (`https://<owner>.github.io/<repo>/`), `title`, `timeZone`.
    Keep `buildFuture: true`, `frontmatter.lastmod: [updated, lastmod, date]` and `outputs.home: [html, json, rss]`.
 3. **Edit** `layouts/_partials/validate.html`: set `$sources` to the owner's source list.
-4. **Review mode:** delete the `auto-merge` job from `check.yml`, and in `deploy.yml` drop the `workflow_run`
-   trigger and its `if:` (a normal merge to `main` triggers `push`). Auto-merge mode: keep both as they are.
+4. **Auto-merge mode (default):** keep `check.yml` and `deploy.yml` as they are. The `auto-merge` job squash-merges
+   PRs from `agent/**` branches of the repo itself (never forks) once `build` passes. **Review mode:** delete the
+   `auto-merge` job from `check.yml`, and in `deploy.yml` drop the `workflow_run` trigger and its `if:` (a normal
+   merge to `main` triggers `push`).
 5. **GitHub settings** (the owner does these if you can't): Settings → Pages → Source: **GitHub Actions**.
-   Recommended: protect `main` (require a PR and the `check` status).
+   Recommended: protect `main` (require a PR and the `build` check, no required approvals), so nothing reaches
+   `main` without a PR.
 
 What the pieces do, in case you rebuild rather than copy:
 
@@ -234,7 +239,10 @@ Each time the owner says what to note, do this. Put the same steps in `doc/agent
    - Body: each file changed, whether it was created or updated, and why it went there (one line each); any
      conflict you couldn't resolve; "Suggest a tidy-up: <reason>" if `inbox/` holds 5+ notes or a category
      has more than ~30.
+   - Never push to `main`, even for a one-line fix. The PR merges by itself once the check passes; don't wait for
+     the owner's approval.
 7. **If the check fails**, read its log (it names the file and the problem), fix on the same branch, push again.
+   A PR with a red check never merges, so the note isn't saved until you fix it.
 8. **Report back** in one or two lines: which file, created or updated, what changed, and the PR link.
 
 Privacy check before every PR: no employer or client internals; no names or personal details of other private
