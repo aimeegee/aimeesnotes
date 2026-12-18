@@ -14,17 +14,23 @@ Paste this into ChatGPT / Muse (with the GitHub connector on), then add what to 
 > Follow `AGENTS.md` in the GitHub repo `aimeegee/aimeesnotes` (and the guide it points to for adding a note).
 > Then save the following into my notebook as a pull request: …
 
+To turn material staged in `raw/<topic>/` into notes (see [`raw/README.md`](raw/README.md)):
+
+> Follow `AGENTS.md` in `aimeegee/aimeesnotes` and process `raw/<topic>/` into notes as described in
+> `doc/agent-guides/process-raw.md`.
+
 For a tidy-up:
 
 > Follow `AGENTS.md` in `aimeegee/aimeesnotes` and do a tidy-up as described in `doc/agent-guides/tidy-notes.md`.
 
-In Claude Code inside this repo, the `add-note` and `tidy-notes` skills do the same.
+In Claude Code inside this repo, the `add-note`, `process-raw` and `tidy-notes` skills do the same.
 
 ## Layout
 
 ```
 content/<category>/<slug>.md   notes (categories: data/categories.yaml, guidance: doc/content-structure.md)
-content/inbox/                 unfiled drafts — not rendered, but visible in the repo
+content/inbox/                 drafts an agent couldn't file — not rendered, but visible in the repo
+raw/<topic>/                   your unprocessed material, waiting to become notes — public, not rendered
 data/tags.yaml                 allowed tags
 layouts/, assets/              site templates, CSS, search JS (no theme, no npm)
 layouts/_partials/validate.html  build-time note validation

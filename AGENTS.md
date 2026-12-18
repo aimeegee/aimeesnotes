@@ -10,7 +10,9 @@ without supervision. **The repo and the site are public.** Everything you commit
    details; credentials, tokens, account numbers or addresses. If unsure, leave the detail out, or put the note in
    `content/inbox/` with `draft: true` (inbox is not rendered, but it **is** visible in the public repo).
 2. **Scope.** Only touch `content/`, `data/tags.yaml`, `doc/content-structure.md`, `data/categories.yaml` (tidy-ups
-   only) and `doc/tidy-log.md`. Never touch layouts, config, CI or this file unless Aimee explicitly asks.
+   only) and `doc/tidy-log.md`. `raw/` is Aimee's staging area: read it, but add to it or delete from it only
+   when Aimee asks (processing a raw folder deletes it). Never touch layouts, config, CI or this file unless Aimee
+   explicitly asks.
 3. **Branch + PR.** Work on a branch named `agent/<agent>/<topic>` (e.g. `agent/chatgpt/docker-networking`) and open
    a PR into `main`. Never push to `main`. PRs from `agent/**` branches auto-merge once the build check passes.
 4. **Search before creating.** Update an existing note instead of adding a duplicate.
@@ -22,6 +24,7 @@ without supervision. **The repo and the site are public.** Everything you commit
 | Task | Read |
 |---|---|
 | Add or update a note | [`doc/agent-guides/add-note.md`](doc/agent-guides/add-note.md) |
+| Turn `raw/<topic>/` into notes (Aimee asked) | [`doc/agent-guides/process-raw.md`](doc/agent-guides/process-raw.md) |
 | Tidy up (Aimee asked for one) | [`doc/agent-guides/tidy-notes.md`](doc/agent-guides/tidy-notes.md) |
 | Which folder? | [`doc/content-structure.md`](doc/content-structure.md) |
 | Which tags? | [`data/tags.yaml`](data/tags.yaml) |
