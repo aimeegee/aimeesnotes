@@ -45,6 +45,7 @@ title `tidy: YYYY-MM-DD`. The hard rules in [`AGENTS.md`](../../AGENTS.md) apply
    - …
    **Needs Aimee**
    - review? `tech/x` (updated 2024-01-02)
+   - waiting in raw/: `raw/supply-chain-security/` (don't process it unless asked)
    - conflict in `life/y`: …
    ```
 
